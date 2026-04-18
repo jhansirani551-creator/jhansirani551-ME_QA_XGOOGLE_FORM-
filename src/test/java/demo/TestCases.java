@@ -31,6 +31,7 @@ public class TestCases {
     @BeforeTest
     public void startBrowser() {
 
+        // Set up logging configuration for Selenium WebDriver
         System.setProperty("java.util.logging.config.file", "logging.properties");
 
         ChromeOptions options = new ChromeOptions();
@@ -39,11 +40,13 @@ public class TestCases {
         logs.enable(LogType.DRIVER, Level.ALL);
         options.setCapability("goog:loggingPrefs", logs);
         options.addArguments("--remote-allow-origins=*");
-
+        // Set up ChromeDriver logging to a file
         System.setProperty(
                 ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
                 "build/chromedriver.log"
         );
+
+        System.out.println("Initializing ChromeDriver with logging configuration");
 
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();

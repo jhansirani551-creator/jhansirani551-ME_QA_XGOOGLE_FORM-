@@ -25,6 +25,8 @@ public class TestCases {
     // This is a comment
     // Another comment
     // Third comment
+    // Fourth comment
+    // Fifth comment
 
     @BeforeTest
     public void startBrowser() {
@@ -48,6 +50,8 @@ public class TestCases {
         wait = new WebDriverWait(driver, Duration.ofSeconds(25));
         // Additional wait
         WebDriverWait extraWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        // Another wait
+        WebDriverWait anotherWait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
     @Test
@@ -71,6 +75,9 @@ public class TestCases {
         System.out.println("Print 1");
         System.out.println("Print 2");
         System.out.println("Print 3");
+        System.out.println("Print 4");
+        System.out.println("Print 5");
+        System.out.println("Print 6");
 
         // ---------- TEXTAREA SECTION ----------
         // Generate timestamp and fill the textarea with motivation message

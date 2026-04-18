@@ -33,7 +33,8 @@ public class TestCases {
 
         // Set up logging configuration for Selenium WebDriver
         System.setProperty("java.util.logging.config.file", "logging.properties");
-       // System.out.println("wait 1");
+        System.out.println("Logging configuration set up");
+        System.out.println("Additional print statement");
         ChromeOptions options = new ChromeOptions();
         LoggingPreferences logs = new LoggingPreferences();
         logs.enable(LogType.BROWSER, Level.ALL);
@@ -44,10 +45,11 @@ public class TestCases {
         System.setProperty(
                 ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
                 "build/chromedriver.log"
+                
         );
 
         System.out.println("Initializing ChromeDriver with logging configuration");
-        //System.out.println("wait 2");
+        System.out.println("Additional print statement before driver initialization");
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(25));
@@ -160,6 +162,7 @@ public class TestCases {
             }
         }
         System.out.println("Address preference selected: Mrs");
+        System.out.println("Attempting to select address preference");
 
         // ---------- DATE INPUT SECTION ----------
         // Select date from 7 days ago
@@ -196,7 +199,7 @@ public class TestCases {
         );
 
         driver.executeScript("arguments[0].scrollIntoView({block:'center'});", submitBtn);
-
+        System.out.println("Attempting to click submit button");
         submitBtn.click();
 
         // ---------- SUCCESS VERIFICATION ----------

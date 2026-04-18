@@ -22,6 +22,10 @@ public class TestCases {
     ChromeDriver driver;
     WebDriverWait wait;
 
+    // This is a comment
+    // Another comment
+    // Third comment
+
     @BeforeTest
     public void startBrowser() {
 
@@ -42,6 +46,8 @@ public class TestCases {
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(25));
+        // Additional wait
+        WebDriverWait extraWait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     @Test
@@ -62,6 +68,9 @@ public class TestCases {
         );
         nameInput.sendKeys("Crio Learner");
         System.out.println("Name field filled successfully");
+        System.out.println("Print 1");
+        System.out.println("Print 2");
+        System.out.println("Print 3");
 
         // ---------- TEXTAREA SECTION ----------
         // Generate timestamp and fill the textarea with motivation message

@@ -207,6 +207,7 @@ public class TestCases {
         );
 
         System.out.println("SUCCESS: " + successMsg.getText());
+        System.out.println("Test completed successfully");
     }
 
     // ---------- CHECKBOX HELPER ----------
@@ -218,6 +219,7 @@ public class TestCases {
         );
         driver.executeScript("arguments[0].scrollIntoView({block:'center'});", checkbox);
         checkbox.click();
+        System.out.println("Checkbox selected: " + text);
     }
 
     @AfterTest

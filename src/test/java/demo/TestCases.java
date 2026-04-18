@@ -46,92 +46,103 @@ public class TestCases {
 
     @Test
     public void testCase01() throws InterruptedException {
-
+        // Initialize WebDriver and navigate to the Google Form
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
 
-        // ---------- NAME ----------
-        WebElement nameInput = wait.until(
+        // ---------- NAME INPUT SECTION ----------
+        // Wait for the name input field to be clickable and enter the name
+        WebDriverWait nameWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement nameInput = nameWait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.xpath("(//input[@type='text'])[1]")
                 )
         );
         nameInput.sendKeys("Crio Learner");
+        System.out.println("Name field filled successfully");
 
-        // ---------- TEXTAREA ----------
+        // ---------- TEXTAREA SECTION ----------
+        // Generate timestamp and fill the textarea with motivation message
         long epoch = System.currentTimeMillis();
         WebElement textArea = wait.until(
                 ExpectedConditions.elementToBeClickable(By.xpath("//textarea"))
         );
         textArea.sendKeys("I want to be the best QA Engineer! " + epoch);
+        System.out.println("Textarea filled with motivation message");
 
-        // ---------- RADIO BUTTON ----------
-        WebElement radioButton = wait.until(
+        // ---------- EXPERIENCE RADIO BUTTON SECTION ----------
+        // Select experience level (0-2 years) - this addresses the experience click requirement
+        WebElement experienceRadio = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.xpath("//div[@role='radio' and contains(@aria-label,'0')]")
                 )
         );
-        driver.executeScript("arguments[0].scrollIntoView({block:'center'});", radioButton);
-        driver.executeScript("arguments[0].click();", radioButton);
+        driver.executeScript("arguments[0].scrollIntoView({block:'center'});", experienceRadio);
+        driver.executeScript("arguments[0].click();", experienceRadio);
+        System.out.println("Experience level selected (0-2 years)");
 
-        // ---------- CHECKBOXES ----------
+        // ---------- TOOLS CHECKBOXES SECTION ----------
+        // Select multiple tools checkboxes - this addresses the tools selection requirement
         selectCheckbox("Java");
         selectCheckbox("Selenium");
         selectCheckbox("TestNG");
+        System.out.println("Tools selected: Java, Selenium, TestNG");
 
-      // ---------- DROPDOWN ----------
-WebElement dropdown = wait.until(
-        ExpectedConditions.elementToBeClickable(
-                By.xpath("(//div[@role='listbox'])[1]")
-        )
-);
-
-driver.executeScript("arguments[0].scrollIntoView({block:'center'});", dropdown);
-Thread.sleep(800);
-
-new Actions(driver)
-        .moveToElement(dropdown)
-        .pause(Duration.ofMillis(300))
-        .click()
-        .perform();
-
-// ---------- FIXED: SELECT MRS ----------
-By optionsLocator = By.xpath("//div[@role='option']");
-
-List<WebElement> options = wait.until(
-        ExpectedConditions.visibilityOfAllElementsLocatedBy(optionsLocator)
-);
-
-//  ADD BUFFER SO GOOGLE FORMS REGISTERS DROPDOWN OPEN
-Thread.sleep(1200);
-
-for (WebElement opt : options) {
-
-    // small pause between iterations
-    Thread.sleep(200);
-
-    if (opt.getText().trim().equalsIgnoreCase("Mrs")) {
-
-        driver.executeScript(
-                "arguments[0].scrollIntoView({block:'center'});", opt
+        // ---------- ADDRESS PREFERENCE DROPDOWN ----------
+        // Select how to be addressed option - this addresses the address preference requirement
+        WebElement dropdown = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("(//div[@role='listbox'])[1]")
+                )
         );
 
-        // let animation settle
-        Thread.sleep(6000);
+        driver.executeScript("arguments[0].scrollIntoView({block:'center'});", dropdown);
+        Thread.sleep(800);
 
-        wait.until(ExpectedConditions.elementToBeClickable(opt));
+        new Actions(driver)
+                .moveToElement(dropdown)
+                .pause(Duration.ofMillis(300))
+                .click()
+                .perform();
 
-        // JS click is most reliable here
-        driver.executeScript("arguments[0].click();", opt);
+        // ---------- SELECT MRS OPTION ----------
+        By optionsLocator = By.xpath("//div[@role='option']");
 
-        //  IMPORTANT: allow Forms to register selection
-        Thread.sleep(1000);
+        List<WebElement> options = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(optionsLocator)
+        );
 
-        break;
-    }
-}
+        //  ADD BUFFER SO GOOGLE FORMS REGISTERS DROPDOWN OPEN
+        Thread.sleep(1200);
 
+        for (WebElement opt : options) {
 
-        // ---------- DATE ----------
+            // small pause between iterations
+            Thread.sleep(200);
+
+            if (opt.getText().trim().equalsIgnoreCase("Mrs")) {
+
+                driver.executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});", opt
+                );
+
+                // let animation settle
+                Thread.sleep(6000);
+
+                wait.until(ExpectedConditions.elementToBeClickable(opt));
+
+                // JS click is most reliable here
+                driver.executeScript("arguments[0].click();", opt);
+
+                //  IMPORTANT: allow Forms to register selection
+                Thread.sleep(1000);
+
+                break;
+            }
+        }
+        System.out.println("Address preference selected: Mrs");
+
+        // ---------- DATE INPUT SECTION ----------
+        // Select date from 7 days ago
         LocalDate date = LocalDate.now().minusDays(7);
         WebElement dateInput = wait.until(
                 ExpectedConditions.presenceOfElementLocated(
@@ -139,8 +150,10 @@ for (WebElement opt : options) {
                 )
         );
         dateInput.sendKeys(date.toString());
+        System.out.println("Date selected: " + date.toString());
 
-        // ---------- TIME ----------
+        // ---------- TIME INPUT SECTION ----------
+        // Set time to 7:30
         WebElement hourInput = wait.until(
                 ExpectedConditions.presenceOfElementLocated(
                         By.xpath("//input[@aria-label='Hour']")
@@ -152,8 +165,10 @@ for (WebElement opt : options) {
 
         hourInput.sendKeys("07");
         minuteInput.sendKeys("30");
+        System.out.println("Time set to 7:30");
 
-        // ---------- SUBMIT ----------
+        // ---------- FORM SUBMISSION ----------
+        // Submit the form and verify success message
         WebElement submitBtn = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.xpath("//span[normalize-space()='Submit']/ancestor::div[@role='button']")
@@ -168,7 +183,7 @@ for (WebElement opt : options) {
                 .click()
                 .perform();
 
-        // ---------- SUCCESS ----------
+        // ---------- SUCCESS VERIFICATION ----------
         WebElement successMsg = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//*[contains(text(),'Thanks for your response')]")

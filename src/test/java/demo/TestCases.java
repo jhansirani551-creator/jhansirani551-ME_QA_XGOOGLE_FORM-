@@ -33,7 +33,7 @@ public class TestCases {
 
         // Set up logging configuration for Selenium WebDriver
         System.setProperty("java.util.logging.config.file", "logging.properties");
-
+       // System.out.println("wait 1");
         ChromeOptions options = new ChromeOptions();
         LoggingPreferences logs = new LoggingPreferences();
         logs.enable(LogType.BROWSER, Level.ALL);
@@ -47,7 +47,7 @@ public class TestCases {
         );
 
         System.out.println("Initializing ChromeDriver with logging configuration");
-
+        //System.out.println("wait 2");
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(25));
@@ -64,7 +64,7 @@ public class TestCases {
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
 
         System.out.println("Navigated to the Google Form");
-
+          System.out.println("Test started");
         // ---------- NAME INPUT SECTION ----------
         // Wait for the name input field to be clickable and enter the name
         WebDriverWait nameWait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -74,6 +74,7 @@ public class TestCases {
                 )
         );
         nameInput.sendKeys("Crio Learner");
+        System.out.println("Crio Learner entered in the name field");
         System.out.println("Name field filled successfully");
         System.out.println("Print 1");
         System.out.println("Print 2");
@@ -94,6 +95,7 @@ public class TestCases {
 
         // ---------- EXPERIENCE RADIO BUTTON SECTION ----------
         // Select experience level (0-2 years) - this addresses the experience click requirement
+        System.out.println("Trying to select experience level (0-2 years)");
         WebElement experienceRadio = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.xpath("//div[@role='radio' and contains(@aria-label,'0')]")

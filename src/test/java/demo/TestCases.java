@@ -46,8 +46,11 @@ public class TestCases {
 
     @Test
     public void testCase01() throws InterruptedException {
+        // This is an additional comment for the test case
         // Initialize WebDriver and navigate to the Google Form
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
+
+        System.out.println("Navigated to the Google Form");
 
         // ---------- NAME INPUT SECTION ----------
         // Wait for the name input field to be clickable and enter the name
@@ -68,6 +71,7 @@ public class TestCases {
         );
         textArea.sendKeys("I want to be the best QA Engineer! " + epoch);
         System.out.println("Textarea filled with motivation message");
+        // This is another comment
 
         // ---------- EXPERIENCE RADIO BUTTON SECTION ----------
         // Select experience level (0-2 years) - this addresses the experience click requirement
@@ -77,8 +81,9 @@ public class TestCases {
                 )
         );
         driver.executeScript("arguments[0].scrollIntoView({block:'center'});", experienceRadio);
-        driver.executeScript("arguments[0].click();", experienceRadio);
+        experienceRadio.click();
         System.out.println("Experience level selected (0-2 years)");
+        System.out.println("Additional print statement");
 
         // ---------- TOOLS CHECKBOXES SECTION ----------
         // Select multiple tools checkboxes - this addresses the tools selection requirement
@@ -96,13 +101,7 @@ public class TestCases {
         );
 
         driver.executeScript("arguments[0].scrollIntoView({block:'center'});", dropdown);
-        Thread.sleep(800);
-
-        new Actions(driver)
-                .moveToElement(dropdown)
-                .pause(Duration.ofMillis(300))
-                .click()
-                .perform();
+        dropdown.click();
 
         // ---------- SELECT MRS OPTION ----------
         By optionsLocator = By.xpath("//div[@role='option']");
@@ -131,7 +130,7 @@ public class TestCases {
                 wait.until(ExpectedConditions.elementToBeClickable(opt));
 
                 // JS click is most reliable here
-                driver.executeScript("arguments[0].click();", opt);
+                opt.click();
 
                 //  IMPORTANT: allow Forms to register selection
                 Thread.sleep(1000);
@@ -177,11 +176,7 @@ public class TestCases {
 
         driver.executeScript("arguments[0].scrollIntoView({block:'center'});", submitBtn);
 
-        new Actions(driver)
-                .moveToElement(submitBtn)
-                .pause(Duration.ofMillis(300))
-                .click()
-                .perform();
+        submitBtn.click();
 
         // ---------- SUCCESS VERIFICATION ----------
         WebElement successMsg = wait.until(
@@ -201,7 +196,7 @@ public class TestCases {
                 )
         );
         driver.executeScript("arguments[0].scrollIntoView({block:'center'});", checkbox);
-        driver.executeScript("arguments[0].click();", checkbox);
+        checkbox.click();
     }
 
     @AfterTest
